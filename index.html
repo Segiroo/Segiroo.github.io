@@ -97,7 +97,6 @@ button{font:inherit;background:var(--panel);color:var(--text);border:1px solid v
 <p id="bio"></p>
 <p id="software"></p>
 <div class="redes"></div>
-<p id="email"></p>
 </section>
 </main>
 </div>
@@ -135,13 +134,12 @@ document.querySelectorAll('.redes').forEach(box => REDES.forEach(([n, href, icon
     // Sin pestaña nueva; además copia la dirección por si no hay programa de correo
     a.removeAttribute('target');
     a.addEventListener('click', () => {
-      const avisar = t => { $('email').textContent = t; box.nextElementSibling?.matches('.aviso') && box.nextElementSibling.remove(); box.after(el('div', {className:'aviso', textContent:t, role:'status'})); setTimeout(() => { $('email').textContent = PORTFOLIO.email; box.parentElement.querySelector('.aviso')?.remove(); }, 4000); };
+      const avisar = t => { box.nextElementSibling?.matches('.aviso') && box.nextElementSibling.remove(); box.after(el('div', {className:'aviso', textContent:t, role:'status'})); setTimeout(() => { box.parentElement.querySelector('.aviso')?.remove(); }, 4000); };
       navigator.clipboard?.writeText(PORTFOLIO.email).then(() => avisar('Email copiado: ' + PORTFOLIO.email), () => avisar(PORTFOLIO.email));
     });
   }
   a.append(el('i', {className:icono})); box.append(a);
 }));
-$('email').textContent = PORTFOLIO.email;
 
 PORTFOLIO.proyectos.forEach(p => {
   const card = el('button', {className:'card'});
