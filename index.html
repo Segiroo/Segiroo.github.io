@@ -38,6 +38,9 @@ nav a{text-decoration:none;color:var(--teal)}nav a:nth-child(2){color:var(--acce
 .redes{display:flex;justify-content:center;gap:10px;margin-top:24px}
 .redes a{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;font-size:1.15rem;color:#0b0a10;background:var(--teal);text-decoration:none}
 .aviso{margin-top:10px;font-size:.8rem;color:var(--teal);overflow-wrap:anywhere}
+.idiomas{display:flex;justify-content:center;gap:6px;margin-top:20px}
+.idiomas button{font-size:.8rem;padding:3px 10px}
+.idiomas button[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}
 .redes a:nth-child(2){background:var(--accent)}.redes a:nth-child(3){background:var(--coral)}
 main{padding:8px 8px 0}
 main section{border:0;padding:0 0 56px}
@@ -48,8 +51,9 @@ main section{border:0;padding:0 0 56px}
 <div class="logo" aria-hidden="true">SG</div>
 <h1 data-nombre>Sergio Gallardo</h1>
 <p id="rol">Artista 3D · Props y entornos</p>
-<nav><a href="#proyectos">Trabajos</a><a href="#reel">Reel</a><a href="#sobre">Sobre mí</a></nav>
+<nav><a href="#proyectos" data-t="trabajos">Trabajos</a><a href="#reel">Reel</a><a href="#sobre" data-t="sobre">Sobre mí</a></nav>
 <div class="redes"></div>
+<div class="idiomas"><button type="button" data-lang="es" lang="es">ES</button><button type="button" data-lang="en" lang="en">EN</button></div>
 </aside>
 <main>
 
@@ -75,7 +79,7 @@ dialog::backdrop{background:#000c}
 dialog img,dialog video{display:block;max-width:100%;margin:12px auto 0}
 </style>
 <div class="grid" id="grid"></div>
-<dialog id="detalle"><button id="cerrar">Cerrar</button><div id="contenido"></div></dialog>
+<dialog id="detalle"><button id="cerrar" data-t="cerrar">Cerrar</button><div id="contenido"></div></dialog>
 </section>
 
 <section id="reel">
@@ -88,12 +92,12 @@ button{font:inherit;background:var(--panel);color:var(--text);border:1px solid v
 </style>
 <h2>Videoreel</h2>
 <div class="video" id="video"></div>
-<p><a id="yt" target="_blank" rel="noopener">Ver en YouTube</a></p>
+<p><a id="yt" target="_blank" rel="noopener" data-t="youtube">Ver en YouTube</a></p>
 </section>
 
 <section id="sobre">
 <style>#sobre p{max-width:62ch}</style>
-<h2>Sobre mí</h2>
+<h2 data-t="sobre">Sobre mí</h2>
 <p id="bio"></p>
 <p id="software"></p>
 <div class="redes"></div>
@@ -113,9 +117,14 @@ const PORTFOLIO = {
   artstation: "https://segiro.artstation.com/",
   email: "gallardovieco.sergio@gmail.com",
   reel: "VElukvn5DVQ",       // el código final del enlace de YouTube
+  en: {                      // textos en inglés
+    rol: "3D Artist · Props & Environments",
+    bio: "I'm a 3D artist and a recent graduate of a Master's in 3D Animation. I want to specialise in modelling and texturing props and environments.",
+    software: "Blender · Substance Painter · ZBrush · Maya (animation)"
+  },
   proyectos: [
-    { titulo: "Vehicle prototype", datos: "Prototipo de vehículo", portada: "", imagenes: [], video: "" },
-    { titulo: "Werewolf", datos: "Criatura", portada: "", imagenes: [], video: "" }
+    { titulo: "Vehicle prototype", datos: "Prototipo de vehículo", datos_en: "Vehicle prototype", portada: "", imagenes: [], video: "" },
+    { titulo: "Werewolf", datos: "Criatura", datos_en: "Creature", portada: "", imagenes: [], video: "" }
     // portada: "media/coche.jpg", imagenes: ["media/coche-wire.jpg"], video: "media/coche.mp4"
   ]
 };
@@ -126,7 +135,14 @@ const el = (tag, props = {}) => Object.assign(document.createElement(tag), props
 const video = src => el('video', {src, autoplay:true, loop:true, muted:true, playsInline:true, controls:true});
 
 document.querySelectorAll('[data-nombre]').forEach(e => e.textContent = PORTFOLIO.nombre);
-['rol','bio','software'].forEach(k => $(k).textContent = PORTFOLIO[k]);
+const TEXTOS = {
+  es: { trabajos:'Trabajos', sobre:'Sobre mí', cerrar:'Cerrar', youtube:'Ver en YouTube', reel:'Ver mi videoreel', copiado:'Email copiado: ', titulo:'Sergio Gallardo, artista 3D',
+        vacio:'Aquí se verán el turnaround, los renders y el wireframe de este proyecto.' },
+  en: { trabajos:'Work', sobre:'About', cerrar:'Close', youtube:'Watch on YouTube', reel:'Watch my reel', copiado:'Email copied: ', titulo:'Sergio Gallardo, 3D artist',
+        vacio:'The turnaround, renders and wireframe for this project will appear here.' }
+};
+let lang = 'es';
+const dato = p => (lang === 'en' && p.datos_en) || p.datos;
 const REDES = [['LinkedIn', PORTFOLIO.linkedin, 'fa-brands fa-linkedin-in'], ['ArtStation', PORTFOLIO.artstation, 'fa-brands fa-artstation'], ['Email', 'mailto:' + PORTFOLIO.email, 'fa-solid fa-envelope']];
 document.querySelectorAll('.redes').forEach(box => REDES.forEach(([n, href, icono]) => {
   const a = el('a', {href, title:n, target:'_blank', rel:'noopener', ariaLabel:n});
@@ -135,7 +151,7 @@ document.querySelectorAll('.redes').forEach(box => REDES.forEach(([n, href, icon
     a.removeAttribute('target');
     a.addEventListener('click', () => {
       const avisar = t => { box.nextElementSibling?.matches('.aviso') && box.nextElementSibling.remove(); box.after(el('div', {className:'aviso', textContent:t, role:'status'})); setTimeout(() => { box.parentElement.querySelector('.aviso')?.remove(); }, 4000); };
-      navigator.clipboard?.writeText(PORTFOLIO.email).then(() => avisar('Email copiado: ' + PORTFOLIO.email), () => avisar(PORTFOLIO.email));
+      navigator.clipboard?.writeText(PORTFOLIO.email).then(() => avisar(TEXTOS[lang].copiado + PORTFOLIO.email), () => avisar(PORTFOLIO.email));
     });
   }
   a.append(el('i', {className:icono})); box.append(a);
@@ -146,14 +162,14 @@ PORTFOLIO.proyectos.forEach(p => {
   const thumb = el('div', {className:'thumb'});
   thumb.append(p.portada ? el('img', {src:p.portada, alt:p.titulo, loading:'lazy'}) : p.titulo);
   const info = el('div', {className:'info'});
-  info.append(el('h3', {textContent:p.titulo}), el('p', {textContent:p.datos}));
+  info.append(el('h3', {textContent:p.titulo}), el('p', {className:'dato', textContent:p.datos}));
   card.append(thumb, info);
   card.onclick = () => {
     const c = $('contenido');
-    c.replaceChildren(el('h3', {textContent:p.titulo}), el('p', {textContent:p.datos}));
+    c.replaceChildren(el('h3', {textContent:p.titulo}), el('p', {textContent:dato(p)}));
     if (p.video) c.append(video(p.video));
     [p.portada, ...p.imagenes].filter(Boolean).forEach(src => c.append(el('img', {src, alt:p.titulo})));
-    if (!p.video && !p.portada && !p.imagenes.length) c.append(el('p', {textContent:'Aquí se verán el turnaround, los renders y el wireframe de este proyecto.'}));
+    if (!p.video && !p.portada && !p.imagenes.length) c.append(el('p', {textContent:TEXTOS[lang].vacio}));
     $('detalle').showModal();
   };
   $('grid').append(card);
@@ -168,9 +184,28 @@ if (location.protocol.startsWith('http') && !/claude/.test(location.hostname)) {
   $('video').append(el('iframe', {src:'https://www.youtube-nocookie.com/embed/' + PORTFOLIO.reel, title:'Videoreel', allow:'fullscreen; encrypted-media; picture-in-picture', allowFullscreen:true}));
 } else {
   const a = el('a', {href:url, target:'_blank', rel:'noopener'});
-  a.append(el('i', {className:'fa-brands fa-youtube'}), 'Ver mi videoreel');
+  a.append(el('i', {className:'fa-brands fa-youtube'}), el('span', {textContent:TEXTOS.es.reel}));
   $('video').append(a);
 }
+
+// Idioma: ?lang=en en el enlace, la última elección o español
+function idioma(l) {
+  lang = l === 'en' ? 'en' : 'es';
+  document.documentElement.lang = lang;
+  document.title = TEXTOS[lang].titulo;
+  ['rol','bio','software'].forEach(k => $(k).textContent = (lang === 'en' ? PORTFOLIO.en : PORTFOLIO)[k]);
+  document.querySelectorAll('[data-t]').forEach(e => e.textContent = TEXTOS[lang][e.dataset.t]);
+  document.querySelectorAll('.card .dato').forEach((e, i) => e.textContent = dato(PORTFOLIO.proyectos[i]));
+  const reel = document.querySelector('#video span'); if (reel) reel.textContent = TEXTOS[lang].reel;
+  document.querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang));
+}
+let guardado; try { guardado = localStorage.getItem('lang'); } catch {}
+idioma(new URLSearchParams(location.search).get('lang') || guardado);
+document.querySelectorAll('[data-lang]').forEach(b => b.onclick = () => {
+  idioma(b.dataset.lang);
+  try { localStorage.setItem('lang', lang); } catch {}
+  if (location.search) history.replaceState(null, '', '?lang=' + lang + location.hash);
+});
 </script>
 </body>
 </html>
