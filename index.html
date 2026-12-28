@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sergio Gallardo, artista 3D</title>
+<meta name="claude:search" content="Portfolio web de un artista 3D de props y entornos. Galería de proyectos, videoreel y sección sobre mí con enlace a LinkedIn. Fondo índigo con acentos de colores.">
+<style>
+/* Plan: índigo con coral, ámbar y turquesa; los renders sobre fondos lisos */
+:root{color-scheme:dark;--bg:#0b0a10;--panel:#17151f;--line:#2c2839;--text:#f6f3ff;--mute:#bdb5dc;--accent:#ffc43d;
+--coral:#ff5d73;--teal:#2ee6c5;--violet:#8b6cff;
+--display:'Archivo',system-ui,sans-serif;--body:'IBM Plex Sans',system-ui,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 var(--body)}
+a{color:var(--accent)} :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+h1,h2,h3{font-family:var(--display);line-height:1.15;text-wrap:balance;margin:0}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+section{padding:48px 0;border-top:1px solid var(--line)}
+h2{font-size:1.6rem;margin-bottom:20px}
+h2::after{content:"";display:block;width:64px;height:5px;border-radius:3px;margin-top:8px;background:linear-gradient(90deg,var(--coral),var(--accent),var(--teal))}
+body::before{content:"";display:block;height:6px;background:linear-gradient(90deg,var(--violet),var(--coral),var(--accent),var(--teal))}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=IBM+Plex+Sans:wght@400;600&display=swap">
+</head>
+<body>
+<div class="layout">
+<style>
+.layout{display:grid;grid-template-columns:240px minmax(0,1fr)}
+aside{position:sticky;top:0;align-self:start;height:100vh;overflow:auto;padding:32px 20px;text-align:center}
+.logo{display:grid;place-items:center;width:76px;height:76px;margin:0 auto 14px;border-radius:50%;font:800 1.6rem var(--display);color:#0b0a10;background:linear-gradient(135deg,var(--teal),var(--accent),var(--coral))}
+h1{font-size:1.35rem;font-weight:800}
+aside p{color:var(--mute);font-size:.85rem;margin:4px 0 26px}
+nav{display:flex;flex-direction:column;gap:8px;text-transform:uppercase;letter-spacing:.1em;font-size:.85rem}
+nav a{text-decoration:none;color:var(--teal)}nav a:nth-child(2){color:var(--accent)}nav a:nth-child(3){color:var(--coral)}
+.redes{display:flex;justify-content:center;gap:10px;margin-top:24px}
+.redes a{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;font-size:1.15rem;color:#0b0a10;background:var(--teal);text-decoration:none}
+.redes a:nth-child(2){background:var(--accent)}.redes a:nth-child(3){background:var(--coral)}
+main{padding:8px 8px 0}
+main section{border:0;padding:0 0 56px}
+#reel,#sobre{padding-left:12px;padding-right:12px}
+@media (max-width:760px){.layout{display:block}aside{position:static;height:auto}nav{flex-direction:row;justify-content:center;gap:18px}}
+</style>
+<aside>
+<div class="logo" aria-hidden="true">SG</div>
+<h1 data-nombre>Sergio Gallardo</h1>
+<p id="rol">Artista 3D · Props y entornos</p>
+<nav><a href="#proyectos">Trabajos</a><a href="#reel">Reel</a><a href="#sobre">Sobre mí</a></nav>
+<div class="redes"></div>
+</aside>
+<main>
+
+<section id="proyectos">
+<style>
+.grid{columns:3 280px;column-gap:8px}
+.card{position:relative;display:block;width:100%;margin:0 0 8px;padding:0;border:0;border-radius:0;overflow:hidden;break-inside:avoid;text-align:left}
+.thumb{aspect-ratio:4/3;display:grid;place-items:center;color:#fff;font-weight:600;background:radial-gradient(circle at 50% 35%,#8b6cff,#1b1340 75%)}
+.card:nth-child(2) .thumb{aspect-ratio:3/4;background:radial-gradient(circle at 50% 35%,#ff7a68,#3a0f24 75%)}
+.card:nth-child(3) .thumb{aspect-ratio:1;background:radial-gradient(circle at 50% 35%,#1fbfa3,#05231f 75%)}
+.card:nth-child(4) .thumb{aspect-ratio:4/5;background:radial-gradient(circle at 50% 35%,#e9a23b,#2c1604 75%)}
+.card:nth-child(5) .thumb{aspect-ratio:3/2;background:radial-gradient(circle at 50% 35%,#4f8dff,#08163a 75%)}
+.card:nth-child(6) .thumb{aspect-ratio:1;background:radial-gradient(circle at 50% 35%,#d65db1,#2b0a28 75%)}
+.thumb:has(img){aspect-ratio:auto!important}
+.thumb img{display:block;width:100%;height:auto;transition:transform .4s}
+.card:hover img{transform:scale(1.04)}
+.info{position:absolute;inset:auto 0 0;padding:28px 14px 12px;background:linear-gradient(transparent,#000c);opacity:0;transition:opacity .25s}
+.card:hover .info,.card:focus-visible .info{opacity:1}
+@media (hover:none){.info{opacity:1}}
+.info h3{font-size:1.05rem}.info p{margin:2px 0 0;color:#ddd;font-size:.85rem}
+dialog{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:8px;width:min(900px,94vw);padding:18px}
+dialog::backdrop{background:#000c}
+dialog img,dialog video{display:block;max-width:100%;margin:12px auto 0}
+</style>
+<div class="grid" id="grid"></div>
+<dialog id="detalle"><button id="cerrar">Cerrar</button><div id="contenido"></div></dialog>
+</section>
+
+<section id="reel">
+<style>
+button{font:inherit;background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:4px;padding:6px 14px;cursor:pointer}
+.video{aspect-ratio:16/9;background:radial-gradient(circle at 50% 40%,#5a47a8,var(--panel) 72%)}
+.video iframe{width:100%;height:100%;border:0}
+.video a{display:grid;place-content:center;justify-items:center;gap:12px;height:100%;color:var(--text);text-decoration:none;font-weight:600}
+.video i{font-size:3.5rem;color:var(--coral)}
+</style>
+<h2>Videoreel</h2>
+<div class="video" id="video"></div>
+<p><a id="yt" target="_blank" rel="noopener">Ver en YouTube</a></p>
+</section>
+
+<section id="sobre">
+<style>#sobre p{max-width:62ch}</style>
+<h2>Sobre mí</h2>
+<p id="bio"></p>
+<p id="software"></p>
+<div class="redes"></div>
+<p id="email"></p>
+</section>
+</main>
+</div>
+
+<script>
+/* ===== EDITA SOLO ESTE BLOQUE =====
+   Pon tus archivos en una carpeta "media" junto a index.html */
+const PORTFOLIO = {
+  nombre: "Sergio Gallardo",
+  rol: "Artista 3D · Props y entornos",
+  bio: "Soy artista 3D, recién titulado del máster de Animación 3D. Quiero dedicarme al modelado y texturizado de props y entornos.",
+  software: "Blender · Substance Painter · ZBrush · Maya (animación)",
+  linkedin: "https://www.linkedin.com/in/sergio-gallardo-vieco-157575236/",
+  artstation: "https://segiro.artstation.com/",
+  email: "gallardovieco.sergio@gmail.com",
+  reel: "VElukvn5DVQ",       // el código final del enlace de YouTube
+  proyectos: [
+    { titulo: "Vehicle prototype", datos: "Prototipo de vehículo", portada: "", imagenes: [], video: "" },
+    { titulo: "Werewolf", datos: "Criatura", portada: "", imagenes: [], video: "" }
+    // portada: "media/coche.jpg", imagenes: ["media/coche-wire.jpg"], video: "media/coche.mp4"
+  ]
+};
+/* ===== FIN ===== */
+
+const $ = id => document.getElementById(id);
+const el = (tag, props = {}) => Object.assign(document.createElement(tag), props);
+const video = src => el('video', {src, autoplay:true, loop:true, muted:true, playsInline:true, controls:true});
+
+document.querySelectorAll('[data-nombre]').forEach(e => e.textContent = PORTFOLIO.nombre);
+['rol','bio','software'].forEach(k => $(k).textContent = PORTFOLIO[k]);
+const REDES = [['LinkedIn', PORTFOLIO.linkedin, 'fa-brands fa-linkedin-in'], ['ArtStation', PORTFOLIO.artstation, 'fa-brands fa-artstation'], ['Email', 'mailto:' + PORTFOLIO.email, 'fa-solid fa-envelope']];
+document.querySelectorAll('.redes').forEach(box => REDES.forEach(([n, href, icono]) => {
+  const a = el('a', {href, title:n, target:'_blank', rel:'noopener', ariaLabel:n});
+  a.append(el('i', {className:icono})); box.append(a);
+}));
+$('email').textContent = PORTFOLIO.email;
+
+PORTFOLIO.proyectos.forEach(p => {
+  const card = el('button', {className:'card'});
+  const thumb = el('div', {className:'thumb'});
+  thumb.append(p.portada ? el('img', {src:p.portada, alt:p.titulo, loading:'lazy'}) : p.titulo);
+  const info = el('div', {className:'info'});
+  info.append(el('h3', {textContent:p.titulo}), el('p', {textContent:p.datos}));
+  card.append(thumb, info);
+  card.onclick = () => {
+    const c = $('contenido');
+    c.replaceChildren(el('h3', {textContent:p.titulo}), el('p', {textContent:p.datos}));
+    if (p.video) c.append(video(p.video));
+    [p.portada, ...p.imagenes].filter(Boolean).forEach(src => c.append(el('img', {src, alt:p.titulo})));
+    if (!p.video && !p.portada && !p.imagenes.length) c.append(el('p', {textContent:'Aquí se verán el turnaround, los renders y el wireframe de este proyecto.'}));
+    $('detalle').showModal();
+  };
+  $('grid').append(card);
+});
+$('cerrar').onclick = () => $('detalle').close();
+$('detalle').addEventListener('close', () => $('contenido').replaceChildren());
+
+// El reproductor de YouTube no carga en la vista previa ni abriendo el archivo directamente
+const url = 'https://youtu.be/' + PORTFOLIO.reel;
+$('yt').href = url;
+if (location.protocol.startsWith('http') && !/claude/.test(location.hostname)) {
+  $('video').append(el('iframe', {src:'https://www.youtube-nocookie.com/embed/' + PORTFOLIO.reel, title:'Videoreel', allow:'fullscreen; encrypted-media; picture-in-picture', allowFullscreen:true}));
+} else {
+  const a = el('a', {href:url, target:'_blank', rel:'noopener'});
+  a.append(el('i', {className:'fa-brands fa-youtube'}), 'Ver mi videoreel');
+  $('video').append(a);
+}
+</script>
+</body>
+</html>
