@@ -37,6 +37,7 @@ nav{display:flex;flex-direction:column;gap:8px;text-transform:uppercase;letter-s
 nav a{text-decoration:none;color:var(--teal)}nav a:nth-child(2){color:var(--accent)}nav a:nth-child(3){color:var(--coral)}
 .redes{display:flex;justify-content:center;gap:10px;margin-top:24px}
 .redes a{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;font-size:1.15rem;color:#0b0a10;background:var(--teal);text-decoration:none}
+.aviso{margin-top:10px;font-size:.8rem;color:var(--teal);overflow-wrap:anywhere}
 .redes a:nth-child(2){background:var(--accent)}.redes a:nth-child(3){background:var(--coral)}
 main{padding:8px 8px 0}
 main section{border:0;padding:0 0 56px}
@@ -130,6 +131,14 @@ document.querySelectorAll('[data-nombre]').forEach(e => e.textContent = PORTFOLI
 const REDES = [['LinkedIn', PORTFOLIO.linkedin, 'fa-brands fa-linkedin-in'], ['ArtStation', PORTFOLIO.artstation, 'fa-brands fa-artstation'], ['Email', 'mailto:' + PORTFOLIO.email, 'fa-solid fa-envelope']];
 document.querySelectorAll('.redes').forEach(box => REDES.forEach(([n, href, icono]) => {
   const a = el('a', {href, title:n, target:'_blank', rel:'noopener', ariaLabel:n});
+  if (n === 'Email') {
+    // Sin pestaña nueva; además copia la dirección por si no hay programa de correo
+    a.removeAttribute('target');
+    a.addEventListener('click', () => {
+      const avisar = t => { $('email').textContent = t; box.nextElementSibling?.matches('.aviso') && box.nextElementSibling.remove(); box.after(el('div', {className:'aviso', textContent:t, role:'status'})); setTimeout(() => { $('email').textContent = PORTFOLIO.email; box.parentElement.querySelector('.aviso')?.remove(); }, 4000); };
+      navigator.clipboard?.writeText(PORTFOLIO.email).then(() => avisar('Email copiado: ' + PORTFOLIO.email), () => avisar(PORTFOLIO.email));
+    });
+  }
   a.append(el('i', {className:icono})); box.append(a);
 }));
 $('email').textContent = PORTFOLIO.email;
