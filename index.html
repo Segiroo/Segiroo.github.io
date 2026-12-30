@@ -59,7 +59,7 @@ main section{border:0;padding:0 0 56px}
 
 <section id="proyectos">
 <style>
-.grid{columns:3 280px;column-gap:8px}
+.grid{columns:2 320px;column-gap:8px}
 .card{position:relative;display:block;width:100%;margin:0 0 8px;padding:0;border:0;border-radius:0;overflow:hidden;break-inside:avoid;text-align:left}
 .thumb{aspect-ratio:4/3;display:grid;place-items:center;color:#fff;font-weight:600;background:radial-gradient(circle at 50% 35%,#8b6cff,#1b1340 75%)}
 .card:nth-child(2) .thumb{aspect-ratio:3/4;background:radial-gradient(circle at 50% 35%,#ff7a68,#3a0f24 75%)}
@@ -70,6 +70,7 @@ main section{border:0;padding:0 0 56px}
 .thumb:has(img){aspect-ratio:auto!important}
 .thumb img{display:block;width:100%;height:auto;transition:transform .4s}
 .card:hover img{transform:scale(1.04)}
+dialog video{width:100%}
 .info{position:absolute;inset:auto 0 0;padding:28px 14px 12px;background:linear-gradient(transparent,#000c);opacity:0;transition:opacity .25s}
 .card:hover .info,.card:focus-visible .info{opacity:1}
 @media (hover:none){.info{opacity:1}}
@@ -123,9 +124,9 @@ const PORTFOLIO = {
     software: "Blender · Substance Painter · ZBrush · Maya (animation)"
   },
   proyectos: [
-    { titulo: "Vehicle prototype", datos: "Prototipo de vehículo", datos_en: "Vehicle prototype", portada: "", imagenes: [], video: "" },
-    { titulo: "Werewolf", datos: "Criatura", datos_en: "Creature", portada: "", imagenes: [], video: "" }
-    // portada: "media/coche.jpg", imagenes: ["media/coche-wire.jpg"], video: "media/coche.mp4"
+    { titulo: "Vehicle prototype", datos: "Prototipo de vehículo", datos_en: "Vehicle prototype", portada: "media/coche.jpg", imagenes: [], videos: ["media/coche.mp4", "media/gameplay.mp4"] },
+    { titulo: "Werewolf", datos: "Criatura", datos_en: "Creature", portada: "media/hombrelobo.jpg", imagenes: [], videos: ["media/hombrelobo.mp4"] }
+    // Ejemplo: portada: "media/barril.jpg", imagenes: ["media/barril-wire.jpg"], videos: ["media/barril.mp4"]
   ]
 };
 /* ===== FIN ===== */
@@ -167,9 +168,9 @@ PORTFOLIO.proyectos.forEach(p => {
   card.onclick = () => {
     const c = $('contenido');
     c.replaceChildren(el('h3', {textContent:p.titulo}), el('p', {textContent:dato(p)}));
-    if (p.video) c.append(video(p.video));
+    (p.videos || []).forEach(src => c.append(video(src)));
     [p.portada, ...p.imagenes].filter(Boolean).forEach(src => c.append(el('img', {src, alt:p.titulo})));
-    if (!p.video && !p.portada && !p.imagenes.length) c.append(el('p', {textContent:TEXTOS[lang].vacio}));
+    if (!(p.videos || []).length && !p.portada && !p.imagenes.length) c.append(el('p', {textContent:TEXTOS[lang].vacio}));
     $('detalle').showModal();
   };
   $('grid').append(card);
