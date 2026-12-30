@@ -30,7 +30,7 @@ body::before{content:"";display:block;height:6px;background:linear-gradient(90de
 <style>
 .layout{display:grid;grid-template-columns:240px minmax(0,1fr)}
 aside{position:sticky;top:0;align-self:start;height:100vh;overflow:auto;padding:32px 20px;text-align:center}
-.logo{display:grid;place-items:center;width:76px;height:76px;margin:0 auto 14px;border-radius:50%;font:800 1.6rem var(--display);color:#0b0a10;background:linear-gradient(135deg,var(--teal),var(--accent),var(--coral))}
+.logo{display:block;width:120px;height:120px;margin:0 auto 14px;border-radius:50%;object-fit:cover;padding:4px;background:linear-gradient(135deg,var(--teal),var(--accent),var(--coral))}
 h1{font-size:1.35rem;font-weight:800}
 aside p{color:var(--mute);font-size:.85rem;margin:4px 0 26px}
 nav{display:flex;flex-direction:column;gap:8px;text-transform:uppercase;letter-spacing:.1em;font-size:.85rem}
@@ -48,7 +48,7 @@ main section{border:0;padding:0 0 56px}
 @media (max-width:760px){.layout{display:block}aside{position:static;height:auto}nav{flex-direction:row;justify-content:center;gap:18px}}
 </style>
 <aside>
-<div class="logo" aria-hidden="true">SG</div>
+<img class="logo" src="media/perfil.jpg" alt="Sergio Gallardo" width="120" height="120">
 <h1 data-nombre>Sergio Gallardo</h1>
 <p id="rol">Artista 3D · Props y entornos</p>
 <nav><a href="#proyectos" data-t="trabajos">Trabajos</a><a href="#reel">Reel</a><a href="#sobre" data-t="sobre">Sobre mí</a></nav>
@@ -137,9 +137,9 @@ const video = src => el('video', {src, autoplay:true, loop:true, muted:true, pla
 
 document.querySelectorAll('[data-nombre]').forEach(e => e.textContent = PORTFOLIO.nombre);
 const TEXTOS = {
-  es: { trabajos:'Trabajos', sobre:'Sobre mí', cerrar:'Cerrar', youtube:'Ver en YouTube', reel:'Ver mi videoreel', copiado:'Email copiado: ', titulo:'Sergio Gallardo, artista 3D',
+  es: { trabajos:'Trabajos', sobre:'Sobre mí', cerrar:'Cerrar', youtube:'Ver en YouTube', reel:'Ver mi videoreel', copiado:'Email copiado', titulo:'Sergio Gallardo, artista 3D',
         vacio:'Aquí se verán el turnaround, los renders y el wireframe de este proyecto.' },
-  en: { trabajos:'Work', sobre:'About', cerrar:'Close', youtube:'Watch on YouTube', reel:'Watch my reel', copiado:'Email copied: ', titulo:'Sergio Gallardo, 3D artist',
+  en: { trabajos:'Work', sobre:'About', cerrar:'Close', youtube:'Watch on YouTube', reel:'Watch my reel', copiado:'Email copied', titulo:'Sergio Gallardo, 3D artist',
         vacio:'The turnaround, renders and wireframe for this project will appear here.' }
 };
 let lang = 'es';
@@ -152,7 +152,7 @@ document.querySelectorAll('.redes').forEach(box => REDES.forEach(([n, href, icon
     a.removeAttribute('target');
     a.addEventListener('click', () => {
       const avisar = t => { box.nextElementSibling?.matches('.aviso') && box.nextElementSibling.remove(); box.after(el('div', {className:'aviso', textContent:t, role:'status'})); setTimeout(() => { box.parentElement.querySelector('.aviso')?.remove(); }, 4000); };
-      navigator.clipboard?.writeText(PORTFOLIO.email).then(() => avisar(TEXTOS[lang].copiado + PORTFOLIO.email), () => avisar(PORTFOLIO.email));
+      navigator.clipboard?.writeText(PORTFOLIO.email).then(() => avisar(TEXTOS[lang].copiado), () => avisar(PORTFOLIO.email));
     });
   }
   a.append(el('i', {className:icono})); box.append(a);
