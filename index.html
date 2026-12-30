@@ -20,16 +20,25 @@ section{padding:48px 0;border-top:1px solid var(--line)}
 h2{font-size:1.6rem;margin-bottom:20px}
 h2::after{content:"";display:block;width:64px;height:5px;border-radius:3px;margin-top:8px;background:linear-gradient(90deg,var(--coral),var(--accent),var(--teal))}
 body::before{content:"";display:block;height:6px;background:linear-gradient(90deg,var(--violet),var(--coral),var(--accent),var(--teal))}
+html{background:var(--bg)}
+body{background:transparent;isolation:auto}
+.fondo{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;
+  background:radial-gradient(60vw 60vh at 8% 0%,#8b6cff70,transparent 70%),radial-gradient(50vw 55vh at 100% 25%,#ff5d7355,transparent 70%),radial-gradient(60vw 60vh at 45% 105%,#2ee6c54d,transparent 70%),var(--bg)}
+.fondo::after{content:"";position:absolute;left:-50%;right:-50%;bottom:0;height:55vh;transform-origin:bottom;transform:perspective(420px) rotateX(58deg);
+  background:linear-gradient(#8b6cffa6 1px,transparent 1px) 0 0/100% 48px,linear-gradient(90deg,#8b6cffa6 1px,transparent 1px) 50% 0/64px 100%;
+  -webkit-mask-image:linear-gradient(transparent,#000);mask-image:linear-gradient(transparent,#000)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+html:has(dialog[open]){overflow:hidden}
 </style>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=IBM+Plex+Sans:wght@400;600&display=swap">
 </head>
 <body>
+<div class="fondo" aria-hidden="true"></div>
 <div class="layout">
 <style>
 .layout{display:grid;grid-template-columns:240px minmax(0,1fr)}
-aside{position:sticky;top:0;align-self:start;height:100vh;overflow:auto;padding:32px 20px;text-align:center}
+aside{background:#17151f99;backdrop-filter:blur(14px);border-right:1px solid #ffffff14;position:sticky;top:0;align-self:start;height:100vh;overflow:auto;padding:32px 20px;text-align:center}
 .logo{display:block;width:120px;height:120px;margin:0 auto 14px;border-radius:50%;object-fit:cover;padding:4px;background:linear-gradient(135deg,var(--teal),var(--accent),var(--coral))}
 h1{font-size:1.35rem;font-weight:800}
 aside p{color:var(--mute);font-size:.85rem;margin:4px 0 26px}
@@ -77,12 +86,20 @@ dialog img{max-height:80vh}
 .card:hover .info,.card:focus-visible .info{opacity:1}
 @media (hover:none){.info{opacity:1}}
 .info h3{font-size:1.05rem}.info p{margin:2px 0 0;color:#ddd;font-size:.85rem}
-dialog{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:8px;width:min(900px,94vw);padding:18px}
-dialog::backdrop{background:#000c}
-dialog img,dialog video{display:block;max-width:100%;margin:12px auto 0}
+dialog{background:linear-gradient(#1d1932,#131119);color:var(--text);border:1px solid #8b6cff66;border-radius:16px;width:min(960px,94vw);max-height:90vh;padding:0;overflow:auto;box-shadow:0 30px 80px #000a,0 0 60px #8b6cff33}
+dialog::backdrop{background:#07060ccc;backdrop-filter:blur(6px)}
+.cabecera{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 20px;background:#1d1932f2;border-bottom:3px solid;border-image:linear-gradient(90deg,var(--violet),var(--coral),var(--accent),var(--teal)) 1}
+.cabecera h3{font-size:clamp(1.2rem,3vw,1.7rem);font-weight:800}
+.cabecera p{margin:2px 0 0;color:var(--teal);font-size:.75rem;text-transform:uppercase;letter-spacing:.14em}
+#cerrar{flex:none;display:grid;place-items:center;width:40px;height:40px;padding:0;border-radius:50%}
+#cerrar:hover{background:var(--coral);border-color:var(--coral);color:#0b0a10}
+#contenido{display:flex;flex-direction:column;gap:16px;padding:20px}
+#contenido img,#contenido video{display:block;width:100%;height:auto;max-height:75vh;object-fit:contain;border-radius:10px;background:#0b0a10}
+#contenido>p{margin:0;padding:10px 14px;border-left:3px solid var(--accent);background:#ffffff0a;border-radius:0 8px 8px 0;color:var(--mute);font-size:.85rem}
+.proceso{margin-top:16px;text-align:center;text-transform:uppercase;letter-spacing:.18em;font-size:.95rem;color:var(--accent)}
 </style>
 <div class="grid" id="grid"></div>
-<dialog id="detalle"><button id="cerrar" data-t="cerrar">Cerrar</button><div id="contenido"></div></dialog>
+<dialog id="detalle" aria-labelledby="ficha-titulo"><div class="cabecera"><div><h3 id="ficha-titulo"></h3><p id="ficha-datos"></p></div><button id="cerrar" type="button" aria-label="Cerrar"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 3l12 12M15 3L3 15" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg></button></div><div id="contenido"></div></dialog>
 </section>
 
 <section id="reel">
@@ -99,7 +116,7 @@ button{font:inherit;background:var(--panel);color:var(--text);border:1px solid v
 </section>
 
 <section id="sobre">
-<style>#sobre p{max-width:62ch}</style>
+<style>#sobre p{max-width:62ch}#sobre .redes{justify-content:flex-start}</style>
 <h2 data-t="sobre">Sobre mí</h2>
 <p id="bio"></p>
 <p id="software"></p>
@@ -129,7 +146,7 @@ const PORTFOLIO = {
     { titulo: "Vehicle prototype", datos: "Prototipo de vehículo", datos_en: "Vehicle prototype", portada: "media/coche-1.jpg", imagenes: ["media/coche-2.jpg", "media/coche-3.jpg"], proceso: ["media/coche-boceto.jpg"], videos: ["media/coche.mp4", "media/gameplay.mp4"],
       creditos: "Gameplay: circuito de Sergio Gallardo. Estadio de otro autor, modificado y simplificado por Sergio Gallardo. VFX de Edward Mena.",
       creditos_en: "Gameplay: track by Sergio Gallardo. Stadium by another author, modified and simplified by Sergio Gallardo. VFX by Edward Mena." },
-    { titulo: "Werewolf", datos: "Criatura", datos_en: "Creature", portada: "media/lobo-1.jpg", imagenes: ["media/lobo-2.jpg", "media/lobo-3.jpg"], proceso: ["media/lobo-diseno.jpg", "media/lobo-escultura-frente.jpg", "media/lobo-escultura-lado.jpg"], videos: ["media/hombrelobo.mp4"] }
+    { titulo: "Werewolf", datos: "Criatura", datos_en: "Creature", portada: "media/lobo-1.jpg", imagenes: ["media/lobo-3.jpg"], proceso: ["media/lobo-diseno.jpg", "media/lobo-escultura-frente.jpg", "media/lobo-escultura-lado.jpg"], videos: ["media/hombrelobo.mp4"] }
     // Ejemplo: portada: "media/barril.jpg", imagenes: ["media/barril-wire.jpg"], videos: ["media/barril.mp4"]
   ]
 };
@@ -171,7 +188,10 @@ PORTFOLIO.proyectos.forEach(p => {
   card.append(thumb, info);
   card.onclick = () => {
     const c = $('contenido');
-    c.replaceChildren(el('h3', {textContent:p.titulo}), el('p', {textContent:dato(p)}));
+    c.replaceChildren();
+    $('ficha-titulo').textContent = p.titulo;
+    $('ficha-datos').textContent = dato(p);
+    $('cerrar').ariaLabel = TEXTOS[lang].cerrar;
     const foto = src => c.append(el('img', {src, alt:p.titulo, loading:'lazy'}));
     [p.portada, ...p.imagenes].filter(Boolean).forEach(foto);
     (p.videos || []).forEach(src => c.append(video(src)));
@@ -179,10 +199,12 @@ PORTFOLIO.proyectos.forEach(p => {
     if (p.proceso?.length) { c.append(el('h3', {className:'proceso', textContent:TEXTOS[lang].proceso})); p.proceso.forEach(foto); }
     if (!(p.videos || []).length && !p.portada && !p.imagenes.length) c.append(el('p', {textContent:TEXTOS[lang].vacio}));
     $('detalle').showModal();
+    $('detalle').scrollTop = 0;
   };
   $('grid').append(card);
 });
 $('cerrar').onclick = () => $('detalle').close();
+$('detalle').onclick = e => { if (e.target === $('detalle')) $('detalle').close(); };
 $('detalle').addEventListener('close', () => $('contenido').replaceChildren());
 
 // El reproductor de YouTube no carga en la vista previa ni abriendo el archivo directamente
