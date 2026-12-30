@@ -124,7 +124,9 @@ const PORTFOLIO = {
     software: "Blender · Substance Painter · ZBrush · Maya (animation)"
   },
   proyectos: [
-    { titulo: "Vehicle prototype", datos: "Prototipo de vehículo", datos_en: "Vehicle prototype", portada: "media/coche.jpg", imagenes: [], videos: ["media/coche.mp4", "media/gameplay.mp4"] },
+    { titulo: "Vehicle prototype", datos: "Prototipo de vehículo", datos_en: "Vehicle prototype", portada: "media/coche.jpg", imagenes: [], videos: ["media/coche.mp4", "media/gameplay.mp4"],
+      creditos: "Gameplay: circuito de Sergio Gallardo. Estadio de otro autor, modificado y simplificado por Sergio Gallardo. VFX de Edward Mena.",
+      creditos_en: "Gameplay: track by Sergio Gallardo. Stadium by another author, modified and simplified by Sergio Gallardo. VFX by Edward Mena." },
     { titulo: "Werewolf", datos: "Criatura", datos_en: "Creature", portada: "media/hombrelobo.jpg", imagenes: [], videos: ["media/hombrelobo.mp4"] }
     // Ejemplo: portada: "media/barril.jpg", imagenes: ["media/barril-wire.jpg"], videos: ["media/barril.mp4"]
   ]
@@ -169,6 +171,7 @@ PORTFOLIO.proyectos.forEach(p => {
     const c = $('contenido');
     c.replaceChildren(el('h3', {textContent:p.titulo}), el('p', {textContent:dato(p)}));
     (p.videos || []).forEach(src => c.append(video(src)));
+    if (p.creditos) c.append(el('p', {textContent:(lang === 'en' && p.creditos_en) || p.creditos}));
     [p.portada, ...p.imagenes].filter(Boolean).forEach(src => c.append(el('img', {src, alt:p.titulo})));
     if (!(p.videos || []).length && !p.portada && !p.imagenes.length) c.append(el('p', {textContent:TEXTOS[lang].vacio}));
     $('detalle').showModal();
