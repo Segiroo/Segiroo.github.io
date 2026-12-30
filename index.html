@@ -25,10 +25,11 @@ body{background:transparent;isolation:auto}
 .fondo{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;
   background:radial-gradient(60vw 60vh at 8% 0%,#8b6cff70,transparent 70%),radial-gradient(50vw 55vh at 100% 25%,#ff5d7355,transparent 70%),radial-gradient(60vw 60vh at 45% 105%,#2ee6c54d,transparent 70%),var(--bg)}
 .fondo::after{content:"";position:absolute;left:-50%;right:-50%;bottom:0;height:55vh;transform-origin:bottom;transform:perspective(420px) rotateX(58deg);
-  background:linear-gradient(#8b6cffa6 1px,transparent 1px) 0 0/100% 48px,linear-gradient(90deg,#8b6cffa6 1px,transparent 1px) 50% 0/64px 100%;
+  background:linear-gradient(#8b6cffa6 1px,transparent 1px) 0 0/100% 48px,linear-gradient(90deg,#8b6cffa6 1px,transparent 1px) calc(50% + 32px) 0/64px 100%;
   -webkit-mask-image:linear-gradient(transparent,#000);mask-image:linear-gradient(transparent,#000)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 html:has(dialog[open]){overflow:hidden}
+.pie-legal{padding:20px 12px 28px;border-top:1px solid var(--line);color:var(--mute);font-size:.8rem;text-align:center}
 </style>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=IBM+Plex+Sans:wght@400;600&display=swap">
@@ -122,6 +123,7 @@ button{font:inherit;background:var(--panel);color:var(--text);border:1px solid v
 <p id="software"></p>
 <div class="redes"></div>
 </section>
+<footer class="pie-legal">© 2026 Sergio Gallardo. <span data-t="derechos">Todos los derechos reservados, salvo donde se indica otra autoría.</span></footer>
 </main>
 </div>
 
@@ -146,7 +148,7 @@ const PORTFOLIO = {
     { titulo: "Vehicle prototype", datos: "Prototipo de vehículo", datos_en: "Vehicle prototype", portada: "media/coche-1.jpg", imagenes: ["media/coche-2.jpg", "media/coche-3.jpg"], proceso: ["media/coche-boceto.jpg"], videos: ["media/coche.mp4", "media/gameplay.mp4"],
       creditos: "Gameplay: circuito de Sergio Gallardo. Estadio de otro autor, modificado y simplificado por Sergio Gallardo. VFX de Edward Mena.",
       creditos_en: "Gameplay: track by Sergio Gallardo. Stadium by another author, modified and simplified by Sergio Gallardo. VFX by Edward Mena." },
-    { titulo: "Werewolf", datos: "Criatura", datos_en: "Creature", portada: "media/lobo-1.jpg", imagenes: ["media/lobo-3.jpg"], proceso: ["media/lobo-diseno.jpg", "media/lobo-escultura-frente.jpg", "media/lobo-escultura-lado.jpg"], videos: ["media/hombrelobo.mp4"] }
+    { titulo: "Werewolf", datos: "Criatura", datos_en: "Creature", portada: "media/lobo-1.jpg", imagenes: ["media/lobo-2.jpg"], proceso: ["media/lobo-diseno.jpg", "media/lobo-escultura-frente.jpg", "media/lobo-escultura-lado.jpg"], videos: ["media/hombrelobo.mp4"] }
     // Ejemplo: portada: "media/barril.jpg", imagenes: ["media/barril-wire.jpg"], videos: ["media/barril.mp4"]
   ]
 };
@@ -158,9 +160,9 @@ const video = src => el('video', {src, autoplay:true, loop:true, muted:true, pla
 
 document.querySelectorAll('[data-nombre]').forEach(e => e.textContent = PORTFOLIO.nombre);
 const TEXTOS = {
-  es: { proceso:'Proceso', trabajos:'Trabajos', sobre:'Sobre mí', cerrar:'Cerrar', youtube:'Ver en YouTube', reel:'Ver mi videoreel', copiado:'Email copiado', titulo:'Sergio Gallardo, artista 3D',
+  es: { derechos:'Todos los derechos reservados, salvo donde se indica otra autoría.', proceso:'Proceso', trabajos:'Trabajos', sobre:'Sobre mí', cerrar:'Cerrar', youtube:'Ver en YouTube', reel:'Ver mi videoreel', copiado:'Email copiado', titulo:'Sergio Gallardo, artista 3D',
         vacio:'Aquí se verán el turnaround, los renders y el wireframe de este proyecto.' },
-  en: { proceso:'Process', trabajos:'Work', sobre:'About', cerrar:'Close', youtube:'Watch on YouTube', reel:'Watch my reel', copiado:'Email copied', titulo:'Sergio Gallardo, 3D artist',
+  en: { derechos:'All rights reserved, except where another author is credited.', proceso:'Process', trabajos:'Work', sobre:'About', cerrar:'Close', youtube:'Watch on YouTube', reel:'Watch my reel', copiado:'Email copied', titulo:'Sergio Gallardo, 3D artist',
         vacio:'The turnaround, renders and wireframe for this project will appear here.' }
 };
 let lang = 'es';
